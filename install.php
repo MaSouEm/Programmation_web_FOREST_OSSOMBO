@@ -13,7 +13,7 @@ try {
 
     //essaie pour créer la base ou connexion avce les info du fichier config 
     try{
-        $pdo -> exec('CREAT DATBASE IF NOT EXISTS ' . DB_NAM . ' CHARACTERE SET utf8mb4');
+        $pdo -> exec('CREAT DATBASE IF NOT EXISTS ' . DB_NAME . ' CHARACTERE SET utf8mb4');
     }catch (Exception $e){
         // exit($e->getMessage());  a base exist déjà  
     }
@@ -39,7 +39,7 @@ try {
     )");
 
     $pdo->exec(" CREATE TABLE recettes(
-                        -- indice tab $Recettes
+                        -- indice tableau Recettes
                         id INT PRIMARY KEY, 
                         titre VARCHAR(255),
                         ingredients TEXT,
@@ -137,7 +137,7 @@ try {
 
         //aliment double
         $double = array();
-        foreach($Recette as $id => $recette){
+        foreach($recette['index'] as $recette){
             if(!isset($double[$aliment])){
                 $double[$aliment]=true;
                 $formIndex->execute(array($id,$aliment));
