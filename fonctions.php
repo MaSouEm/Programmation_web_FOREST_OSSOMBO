@@ -45,11 +45,11 @@ function hierarchie($pdo){
 //liste enfats directs d'un aliments
 
 function sousCategories($pdo,$aliment){
- $h = hierarchie($pdo);
- if(iesset(h['sous'][$aliment])){//l'aliment a des enfats ? sousCategories($pdo, 'Aliment)=> array('Fruits','Légumes',...)
-    return h['sous'][$aliment];//liste enfants
- }
- return array(); //liste vide
+    $h = hierarchie($pdo);
+    if(isset($h['sous'][$aliment])){//l'aliment a des enfats ? sousCategories($pdo, 'Aliment)=> array('Fruits','Légumes',...)
+        return $h['sous'][$aliment];//liste enfants
+    }
+    return array(); //liste vide
 }
 
 ?>
