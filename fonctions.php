@@ -52,4 +52,24 @@ function sousCategories($pdo,$aliment){
     return array(); //liste vide
 }
 
+//recette -> fruits ou alimens
+
+function descendants($pdo,$aliment){
+    $h = hierarchie($pdo);
+    $res = array($aliment=>true);
+    $tas = array($aliment);//aliment a traité
+
+    while(count($tas)>0){
+        $courant = array_shift($tas);//1er aliment du tas
+        foreach(sousCategories($pdo, $courant) as $enfant){
+            if(!isset($res[$enfant])){
+                $res[$enfant]=true; // noter
+                $tas[]=$enfant;
+            }
+        }
+    }
+    return array_keys($res); //renvoie les noms
+    
+} 
+
 ?>
