@@ -6,7 +6,8 @@ require_once 'fonctions.php';
 
 //connexion a la base
 try{
-    $pdo = new PDO('mysql:host=' . DB_HOST .  ';port= ' . DB_PORT . ';name= '. DB_NAME . ';charset=utf8mb4'. DB_USER, DB_PASS);
+    //$pdo = outil pour se connecter à la base 
+    $pdo = new PDO('mysql:host=' . DB_HOST .  ';port= ' . DB_PORT . ';name= '. DB_NAME , DB_USER, DB_PASS);
 }catch(Exception $e){
     exit('Impossibm de se connecter à la base ( vérifier config.php et lancer install.php ) : ' . $e->getMessage());
 }
