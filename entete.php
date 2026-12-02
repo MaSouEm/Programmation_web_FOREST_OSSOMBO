@@ -14,8 +14,8 @@
     <a href= "favoris.php"> Mes recettes préférées</a>
   </nav>
   <div class="zone-connexion">
-    <?php if(estConnecte()): ?>
-      <?= htmlspecialchars($_SESSION['utilisateur']['login'])// est un tableau contenant plusieurs elment on veut login ?>
+    <?php if(estConnecte()): // est un tableau contenant plusieurs cases on veut login ?>
+      <?= htmlspecialchars($_SESSION['utilisateur']['login']) ?>
       <a href= "profil.php"> Mon Profil</a>
       <a href= "deconnexion.php"> Déconnexion</a>
     <?php else: ?>
@@ -32,7 +32,7 @@
 <?php 
   //message inscription réussie ! 
   if(isset($_SESSION['message'])){
-    echo'<p class="message' . $_SESSION['message']['tpe'] . '">' . h($_SESSION['message']['texte']) . '</p>';
+    echo'<p class="message ' . $_SESSION['message']['type'] . '">' . h($_SESSION['message']['texte']) . '</p>';
     unset($_SESSION['message']);
   }
 ?>
