@@ -52,7 +52,7 @@ function sousCategories($pdo,$aliment){
     return array(); //liste vide
 }
 
-//recette -> fruits ou alimens
+//trouve l'aliment et liste tous ses sous-aliment à tous niveau 
 
 function descendants($pdo,$aliment){
     $h = hierarchie($pdo);
