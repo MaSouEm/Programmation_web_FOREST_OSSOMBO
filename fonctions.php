@@ -55,7 +55,6 @@ function sousCategories($pdo,$aliment){
 //trouve l'aliment et liste tous ses sous-aliment à tous niveau 
 
 function descendants($pdo,$aliment){
-    $h = hierarchie($pdo);
     $res = array($aliment=>true);
     $tas = array($aliment);//aliment a traité
 
@@ -72,4 +71,35 @@ function descendants($pdo,$aliment){
     
 } 
 
-?>
+function recettesAliments($pdo,$aliments){
+    //si aucun aliment = 0 recette
+    if(count($aliments)==0){
+        return array();
+    }
+    //requete DISTINCT => chaque recette une fois
+    $requete = $pdo->prepare('SELECT DISTINCT r.id, r.titre ,r.ingredients, r.preparation
+                              FROM recettes r, recette_aliment ra
+                              WHERE ra.id_recette =r.id
+                              AND ra.aliment IN (' . marqueurs($aliments) . ')
+                              ORDER BY r.titre');
+
+    // "?" devient un aliment dans l'ordre
+    $requete->execute($aliments);  //case 
+    return toutesLesLignes($requete);
+}
+
+//fabriquer autant de marqueurs que des "?"
+function marqueurs($tableau){
+    return implode(',',array_fill(0,count($tableau),'?'));
+}
+
+//renvoyer toutes les lignes de la requetes
+function toutesLesLignes($requete){
+    $lignes = array();
+    //tant qu'on a des lignes a récupérer 
+    while($ligne = $requete->fetch(PDO::FETCH_ASSOC)){
+        $lignes[]=$ligne;//on ajoute a table 
+    }
+    $requete->closeCursor();
+    return $lignes; //on retorune toutes les lignes 
+}
