@@ -6,11 +6,11 @@ include 'entete.php';
 function lienChemin($chemin){ //fonction qui fabrique le lien vers un chemin
     $parties= array(); 
     foreach ($chemin as $aliment){
-        $parties[]='chemin[]' . urlencode($aliment); //ajoute "chemin[]=Nom" et urlencode pour les espaces, accents, etc.
+        $parties[]='chemin[]=' . urlencode($aliment); //ajoute "chemin[]=Nom" et urlencode pour les espaces, accents, etc.
     }
     return 'navigation.php?' .implode('&', $parties); //colle les morceau et renvoie l'adresse complète
 } 
-function descendants ($pdo, $aliment){ //fonction qui renvoie l'aliment et sa hiérarchie
+function sousAliments ($pdo, $aliment){ //fonction qui renvoie l'aliment et sa hiérarchie
     $tous= array($aliment);
     $fileattente= array($aliment); //pour les aliments pas encore cherché
     while (!empty ($fileattente)){
@@ -31,7 +31,7 @@ if (isset($_GET['chemin']) && is_array($_GET['chemin'])){
     $demande= $_GET['chemin'];
 }
 $chemin= array('Aliment');
-for (i=1; $i< count($demande); $i++){
+for ($i=1; $i< count($demande); $i++){
     $parent= $chemin[count($chemin)-1];
     if (is_string($demande[$i]) && in_array($demande[$i], sousCategories($pdo, $parent))){
         $chemin[]=$demande[$i]; //oui on l'ajoute à la liste
@@ -44,27 +44,27 @@ $courant= $chemin[count($chemin)- 1];
 echo '<p class="ariane">'; //ouvre paragraphe du fil d'ariane
 for ($i=0; $i< count($chemin); $i++){
     if($i>0){
-        echo '&gt;'; //affiche le 
+        echo ' &gt; '; //affiche le 
     }
     $lien= lienChemin(array_slice($chemin, 0, $i +1)); //lien vers cet aliment: garde le chemin du début jusqu'à lui
-    echo '<a href="' .h($lien) . h($chemin[$i]) . '</a>';
+    echo '<a href="' .h($lien) . '">' . h($chemin[$i]) . '</a>';
 }
 echo '</p>';
-echo '<h2>'; . h($courant) . '</h2>';
+echo '<h2>' . h($courant) . '</h2>';
 
-$sous= sousCategories($pdo, $courant);
+$sousCat= sousCategories($pdo, $courant);
 if (!empty($sousCat)){
     echo '<h3>Sous-catégories</h3>';
     echo '<ul class="categories">';
     foreach ($sousCat as $enfant){
         $lien= lienChemin(array_merge($chemin, array($enfant)));
-        echoo '<li><a href="' . h($lien) . '">' .h($enfant) .'</a></li>';
+        echo '<li><a href="' . h($lien) . '">' .h($enfant) .'</a></li>';
     }
     echo '</ul>';
 }
 
-$aliments= descendants($pdo, $courant);
-$marques= implodes(',', array_fill(0, count(aliments), '?'));
+$aliments= sousAliments($pdo, $courant);
+$marques= implode(',', array_fill(0, count($aliments), '?'));
 $requete= $pdo-> prepare(
     "SELECT DISTINCT r.id, r.titre, r.ingredients, r.preparation
     FROM recettes r
@@ -74,10 +74,14 @@ $requete= $pdo-> prepare(
 );
 $requete->execute($aliments);
 $recettes= $requete-> fetchAll();
-echo '<3>Recettes avec "' . h($courant) . '"(' .count($recettes) . ')</h3>';
+echo '<h3>Recettes avec "' . h($courant) . '"(' .count($recettes) . ')</h3>';
 if (empty($recettes)){
     echo '<p>Aucune recette n\'utilise cet aliment </p>';
 } else{
+    echo '<ul class="recettes">';
+    foreach ($recettes as $recette){
+        echo '<li>' . h($recette['titre']) .'</li>';
+    }
     echo '</ul>';
 }
 include 'pied.php';
