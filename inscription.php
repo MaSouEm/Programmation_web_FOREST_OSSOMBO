@@ -105,7 +105,7 @@
         </p>
         <p>
             <label>Date de naissance :</label>
-            <input type="text" name="naissance" value="<?php echo h($naissance); ?>">
+            <input type="date" name="naissance" value="<?php echo h($naissance); ?>">
         </p>
         <p>
             <label>Adresse :</label>
