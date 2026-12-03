@@ -51,3 +51,33 @@ for ($i=0; $i< count($chemin); $i++){
 }
 echo '</p>';
 echo '<h2>'; . h($courant) . '</h2>';
+
+$sous= sousCategories($pdo, $courant);
+if (!empty($sousCat)){
+    echo '<h3>Sous-catégories</h3>';
+    echo '<ul class="categories">';
+    foreach ($sousCat as $enfant){
+        $lien= lienChemin(array_merge($chemin, array($enfant)));
+        echoo '<li><a href="' . h($lien) . '">' .h($enfant) .'</a></li>';
+    }
+    echo '</ul>';
+}
+
+$aliments= descendants($pdo, $courant);
+$marques= implodes(',', array_fill(0, count(aliments), '?'));
+$requete= $pdo-> prepare(
+    "SELECT DISTINCT r.id, r.titre, r.ingredients, r.preparation
+    FROM recettes r
+    JOIN recette_aliment ra ON ra.id_recette= r.id
+    WHERE ra.aliment IN ($marques) 
+    ORDER BY r.titre"
+);
+$requete->execute($aliments);
+$recettes= $requete-> fetchAll();
+echo '<3>Recettes avec "' . h($courant) . '"(' .count($recettes) . ')</h3>';
+if (empty($recettes)){
+    echo '<p>Aucune recette n\'utilise cet aliment </p>';
+} else{
+    echo '</ul>';
+}
+include 'pied.php';
