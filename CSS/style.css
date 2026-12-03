@@ -1,0 +1,334 @@
+/* style*/
+
+/* variables réutilisables */
+:root{
+    --papier: #faf8f5;
+    --carte: #ffffff;
+    --encre: #1c1917;
+    --encre-douce:#57534e;
+    --encre-claire:#78716c;
+    --filet:#e7e5e4;
+    --filet-fonce:#d6d3d1;
+    --accent:#9a3412;
+    --rouge:#991b1b;
+    --vert:#3f6212;
+    --serif:Georgia,"TImes New Roman",serif;
+    --sans: Arial,Helvetica,sans-serif;
+}
+
+*{
+    box-sizing: border-box;
+    border-radius:0px !important;
+    box-shadow:none !important;
+}
+
+body{
+    background-color: var(--papier);
+    color:var(--encre);
+    font-family:var(--serif);
+    font-size:16px;
+    margin: 0;
+
+}
+
+a{
+    color:var(--encre);
+    text-decoration:none;
+}
+a:hover{
+    color: var(--accent);
+}
+
+
+
+nav.menu a, div.zone-connexion, .fil-ariane, button, main form label{
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+}
+
+
+/* header */
+header.entete{
+    border-bottom: 1px solid var(--filet);
+    padding: 22px 24px;
+}
+.entete-conteneur{
+    max-width: 900px;
+    margin: 0 auto;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.entete-gauche{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.logo-site{
+    margin: 0;
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Nav */
+
+nav.menu {
+    display: flex;
+    flex-wrap: wrap;    
+    gap:22px ;
+}
+nav.menu a {
+    color: var(--encre-douce);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+}
+
+nav.menu a:hover, 
+nav.menu a.actif{
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* zone de connextion */
+div.zone-connexion{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    color: var(--encre-douce);
+}
+div.zone-connexion form{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+div.zone-connexion input{
+    width: 110px;
+    padding: 1px 2px;
+    font-family: var(--serif);
+    font-size: 13px;
+    border: none;
+    border-bottom: 1px solid var(--filet-fonce);
+    outline: none;
+}
+div.zone-connexion input:focus{
+    border-bottom-color:var(--accent) ;
+}
+
+.lien-discret{
+    border-bottom: 1px solid var(--filet-fonce);
+    padding-bottom: 2px;
+}
+
+.lien-discret:hover{
+    border-bottom-color:var(--accent);
+}
+
+.utilisateur-connecte{
+    color: var(--encre);
+    font-weight: bold;
+}
+
+/* contenu */
+/* main */
+main{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 70px 24px;
+    min-height: calc(100vh - 180px);
+}
+
+p.message{
+    background-color: var(--carte);
+    border: 1px solid var(--filet);
+    border-left: 3px solid var(--encre);
+    padding: 14px 18px;
+    margin: 0 0 32px 0;
+    font-size: 14px;
+}
+
+p.message.succes{
+    border-left-color: var(--vert);
+}
+p.message.erreur{
+    border-left-color: var(--rouge);
+    color:var(--rouge);
+}
+
+main h2{
+    font-size: 32px;
+    font-weight: normal;
+    margin: 0 0 18px 0;
+    letter-spacing: -0.3px;
+}
+
+main h3{
+    font-size: 20px;
+    font-weight: normal;
+    margin: 36px 0 18px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--filet);
+}
+
+main p{
+    color: var(--encre-douce);
+}
+
+main p a{
+    color: var(--encre);
+    border-bottom: 1px solid var(--filet-fonce);
+}
+main p a:hover{
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+
+/* catégories */
+ul.categories{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+ul.categories li a{
+    display: inline-block;
+    background-color: var(--carte);
+    border: 1px solid var(--filet);
+    padding: 9px 16px;
+}
+ul.categories li a:hover,
+ul.categories li a.actif{
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--papier);
+}
+
+/* fil d'Ariane */
+.fil-ariane{
+    color: var(--encre-claire);
+    margin-bottom: 24px;
+    padding-bottom: 12Px;
+    border-bottom: 1px solid var(--filet);
+}
+.fil-ariane a{
+color: var(--encre-claire);
+}
+.fil-ariane a:hover{
+    color: var(--accent);
+}
+
+/* recettes */
+.grille-recettes{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:24px;
+    margin-top:24px;
+}
+article.recette{
+    background-color:var(--carte);
+    border: 1px solid var(--filet);
+    padding-bottom:14px;
+}
+article.recette:hover{
+    border-color:var(--accent);;
+}
+article.recette img{
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--filet);
+}
+article.recette h3{
+    font-size: 18px;
+    line-height: 1.20;
+    margin: 16px 18px 8px 18px;
+    padding: 0;
+    border: none;
+}
+article.recette form{
+    margin: 12px 18px 0 18px;
+}
+
+/* FOrmulaire */
+main form{
+    max-width: 560px;
+    margin-top: 25px;
+}
+main form p{
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: baseline;
+    gap: 20px;
+    margin: 0 0 26px 0;
+}
+main form label{
+    color: var(--encre-douce)
+}
+main form input[type=text],
+main form input[type=password],
+main form input[type=date],
+main form input[type=email]{
+    width: 100%;
+    padding: 10px 2px;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--encre);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--encre);
+    outline: none;
+}
+main form input:focus{
+    border-bottom-color: var(--accent);
+}
+
+/* boutons */
+button{
+    background-color: var(--encre);
+    color: var(--papier);
+    border: 1px solid var(--encre);
+    padding: 12px 24px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+div.zone-connexion button{
+    padding: 6px 12px;
+}
+
+
+/* footer */
+footer{
+    font-size: 13px;
+    background-color: var(--filet);
+    color: var(--encre-claire);
+    text-align: center;
+    padding: 24px 24px;
+}
+
+@media (max-width: 768px){
+    .grille-recettes{
+        grid-template-columns :1fr;
+    }
+    main form p{
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

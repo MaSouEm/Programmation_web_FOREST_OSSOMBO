@@ -96,8 +96,10 @@
         </p>
         <p>
             <label>Sexe :</label>
-            <input type="radio" name="sexe" value="f" <?php if($sexe == 'f'){echo 'checked'; } ?>> Femme
-            <input type="radio" name="sexe" value="h" <?php if($sexe == 'h'){echo 'checked'; } ?>> Homme
+            <span>
+                <input type="radio" name="sexe" value="f" <?php if($sexe == 'f'){echo 'checked'; } ?>> Femme
+                <input type="radio" name="sexe" value="h" <?php if($sexe == 'h'){echo 'checked'; } ?>> Homme
+            </span>
         </p>
         <p>
             <label>Email :</label>

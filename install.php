@@ -13,11 +13,11 @@ try {
 
     //essaie pour créer la base ou connexion avce les info du fichier config 
     try{
-        $pdo -> exec('CREAT DATBASE IF NOT EXISTS ' . DB_NAME . ' CHARACTER SET utf8mb4');
+        $pdo -> exec('CREATE DATABASE IF NOT EXISTS ' . DB_NAME . ' CHARACTER SET utf8mb4');
     }catch (Exception $e){
         // exit($e->getMessage());  a base exist déjà  
     }
-    
+    //utiliser la bdd
     $pdo ->exec('USE ' . DB_NAME);
 
     //supprimer table existante
