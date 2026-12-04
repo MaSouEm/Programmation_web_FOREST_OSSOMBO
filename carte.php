@@ -39,9 +39,9 @@ function afficherCarte($pdo, $recette){ //fonction qui affiche la recette compl�
     echo '</ul>';
     echo '<p>' . h($recette['preparation']) . '</p>';
     if (estFavori ($pdo, $id)){
-        echo '<a href="favori_action.php?action=retirer&amp;id=' . $id . '"> Supprimer de mes recettes préférée</a>';
+        echo '<a href="favoris.php?action=retirer&amp;id=' . $id . '"> Supprimer de mes recettes préférée</a>';
     } else{
-        echo '<a href="favori_action.php?action=ajouter&amp;id=' . $id . '"> Ajouter à mes recettes préférée</a>';
+        echo '<a href="favoris.php?action=ajouter&amp;id=' . $id . '"> Ajouter à mes recettes préférée</a>';
     }
     echo '</div>';
 }
