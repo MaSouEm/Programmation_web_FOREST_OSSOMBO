@@ -1,5 +1,6 @@
 <?php
 require 'init.php';
+require 'carte.php';
 $titrePage= 'Recettes de boissons';
 include 'entete.php';
 
@@ -78,10 +79,10 @@ echo '<h3>Recettes avec "' . h($courant) . '"(' .count($recettes) . ')</h3>';
 if (empty($recettes)){
     echo '<p>Aucune recette n\'utilise cet aliment </p>';
 } else{
-    echo '<ul class="recettes">';
+    echo '<div class="cartes">';
     foreach ($recettes as $recette){
-        echo '<li>' . h($recette['titre']) .'</li>';
+        afficherCarte ($pdo, $recette);
     }
-    echo '</ul>';
+    echo '</div>';
 }
 include 'pied.php';
