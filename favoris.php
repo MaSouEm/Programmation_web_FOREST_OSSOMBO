@@ -26,12 +26,12 @@ if ($existe){
         if ($action === 'ajouter' && !in_array($id, $_SESSION['favoris'])){
                 $_SESSION['favoris'][]= $id; //ajoute la recette à la liste
         } elseif ($action === 'retirer'){
-            $_SESSION['favoris']= array_value(array_diff($_SESSION['favoris'], array($id)));
+            $_SESSION['favoris']= array_values(array_diff($_SESSION['favoris'], array($id)));
         }
     }
 }
 //retour à la page précédente
-if (isset($_SERVER['HTTP_REFERER']) && strpos($_SERVER['HTTP_REFERER'], 'favoris.php') === false){
+if (isset($_SERVER['HTTP_REFERER']) && strpos($_SERVER['HTTP_REFERER'], '/favoris.php') === false){
     header('Location:' . $_SERVER['HTTP_REFERER']);
 } else{
     header('Location: navigation.php');
