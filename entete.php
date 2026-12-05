@@ -18,7 +18,7 @@
       <nav class= "menu">
         <a href= "navigation.php" <?php if($pageCourante== 'navigation.php'){echo 'class="actif"'; } ?>> Navigation</a>
         <a href= "recherche.php" <?php if($pageCourante== 'recherche.php'){echo 'class="actif"'; } ?>> Recherche</a>
-        <a href= "mes_favoris.php" <?php if($pageCourante== 'mes_favoris.php'){echo 'class="actif"'; } ?>> Mes recettes préférées (<?php echo count($_SESSION['favoris']); ?>) </a>
+        <a href= "mes_favoris.php" <?php if($pageCourante== 'mes_favoris.php'){echo 'class="actif"'; } ?>> Mes recettes préférées (<?php echo nbFavoris($pdo); ?>) </a>
       </nav>
     </div>
     <div class="zone-connexion">
@@ -37,7 +37,6 @@
         <input type="password" name="mdp" placeholder="Mot de passe" required>
 
          <button type="submit"> Connexion</button>
-          
       </form>
       <a class="lien-discret" href= "inscription.php"> Inscription</a>
       <?php } ?>

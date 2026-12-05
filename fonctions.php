@@ -103,3 +103,11 @@ function toutesLesLignes($requete){
     $requete->closeCursor();
     return $lignes; //on retorune toutes les lignes 
 }
+//fonction qui ajoute au compte les fav chosis avant la connexion et vide la liste de la session
+function ajouteFavoris($pdo){
+    $requete= $pdo-> prepare ('INSERT IGNORE INTO favoris (id_utilisateur, id_recette) VALUES(?,?)');
+    foreach ($_SESSION['favoris'] as $idRecette){
+        $requete-> execute(array($_SESSION['utilisateur']['id'], $idRecette));
+    }
+    $_SESSION['favoris']= array();
+}

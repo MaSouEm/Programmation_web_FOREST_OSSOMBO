@@ -1,6 +1,6 @@
     </main>
 </div>
-<footer>OhMYFOOD ! - Projet L3 Informatique </footer>
+<footer>OHMYDRINK! - Projet L3 Informatique </footer>
 <?php 
 //ajout script
     if(isset($scripts)){
