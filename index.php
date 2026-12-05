@@ -9,7 +9,7 @@ include 'entete.php';
 $categories = sousCategories($pdo, 'Aliment');
 ?>
 <h2> Bienvenue<?php if(estConnecte()) {echo '' . h($_SESSION['utilisateur']['login']); } ?> !</h2>
-<p> Trouvez des recette de boissons en parcourant les aliments ou en fiasant une recherche.
+<p> Trouvez des recette de boissons en parcourant les aliments ou en faisant une recherche.
     <br> Ajoutez celles qui vous plaisent à vos recettes favoris ;
 
     <?php 
