@@ -44,7 +44,7 @@ a:hover{
 nav.menu a, div.zone-connexion, .ariane, button, main form label{
     font-family: var(--sans);
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.1px;
     font-size: 11px;
 }
 
@@ -280,7 +280,7 @@ div.carte > a{
     text-align: center;
     font-family: var(--sans);
     font-size: 10px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
 }
 div.carte >a:hover{
@@ -337,6 +337,15 @@ div.zone-connexion button{
     padding: 6px 12px;
 }
 
+/* Score */
+
+.scores{
+    margin: 0 0 6px 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+}
 
 /* footer */
 footer{
