@@ -108,8 +108,9 @@
         <input type="text" name="login" value="<?php echo h($login); ?>">
     </p>
     <p>
-        <label>Nouveau mot de passe :</label>
-        <input type="password" name= "mdp" > (liasser vide pour ne pas changer)
+        <label>Nouveau mot de passe (vide pour ne pas changer ):</label>
+        <input type="password" name= "mdp" >
+
     </p>
     <p>
         <label>Nom :</label>
