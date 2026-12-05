@@ -108,11 +108,13 @@
                 $id=$recette['id'];
                 $parId[$id]=$recette;//affichage
                 $points=0;//point pour la recette
+                $trouves =0;//nb aliment souhaités trouvés
 
                 //aliment souhaité + 1 si la recette en contient
                 foreach ($listeDenscendtsS as $listeDS) {
                     if(contientUn($contenu,$id,$listeDS)){
                         $points++;
+                        $trouves++;
                     }
                 }
 
@@ -122,6 +124,12 @@
                         $points++;
                     }
                 }
+
+                // 0 aliment sougiaté s trouvé 
+                if(count($listeDenscendtsS) > 0 && $trouves == 0){
+                    $points=0;
+                }
+
                 $scores[$id]=round(100* $points/$total);
             }
             
@@ -178,7 +186,7 @@
                     if($score == $pourcent){
                         $nb++;
                         echo '<div>';
-                        echo '<p class="score">Correspondace : ' . $score . ' %</p>';
+                        echo '<p class="score">Correspondance : ' . $score . ' %</p>';
                         afficherCarte($pdo, $parId[$id]);
                         echo'</div>';
                     }
