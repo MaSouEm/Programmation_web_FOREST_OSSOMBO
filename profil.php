@@ -63,6 +63,17 @@
             }
         }
 
+        //longueurs maximales des champs
+        if($erreur ==''){
+            if(strlen($login) > 30){
+                $erreur = 'le login ne doit pas dépasser 30 caractères.';
+            }elseif(strlen($cp) > 5){
+                 $erreur = 'le code postal ne doit pas dépasser 5 caractères.';
+            }elseif(strlen($tel) > 10){
+                 $erreur = 'le numéro de téléphone ne doit pas dépasser 10 caractères.';
+            }
+        }
+
         //pas d'erreurs -> enregistrer
         if($erreur == ""){
 
