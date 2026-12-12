@@ -28,8 +28,11 @@ function afficherCarte($pdo, $recette){ //fonction qui affiche la recette compl√
     $id= (int) $recette['id'];
     echo '<div class="carte">';
     $photo= cheminPhoto ($recette['titre']);
+    if ($photo === null && file_exists('Photos/default.png')){
+        $photo= 'Photos/default.png';
+    }
     if ($photo !== null){
-        echo '<img src="' .h($photo) . '"alt="' .h ($recette['titre']) . '">';
+        echo '<img src="' .h($photo) . '" alt="' .h ($recette['titre']) . '">';
     }
     echo '<h3>' . h($recette['titre']) . '</h3>';
     echo '<ul>';

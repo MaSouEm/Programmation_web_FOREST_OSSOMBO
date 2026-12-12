@@ -112,10 +112,11 @@ function ajouteFavoris($pdo){
     $_SESSION['favoris']= array();
 }
 //fonction qui ajoute au compte les favoris choisis avant la connexion
-function fusionnerFavoris($pdo){
-    $requete= $pdo ->prepare('INSERT IGNORE INTO favoris (id_utilisateur, id recette) VALUES(?,?)');
-    foreach ($_SESSION['favoris'] as $idRecette){
-        $requete->execute (array($_SESSION['utilisateur']['id'], $idRecette));
+function nbFavoris($pdo){
+    if (estConnecte() && isset($_SESSION['utilisateur']['id'])){
+        $requete= $pdo-> prepare ('SELECT COUNT(*) favoris WHERE id_utilisateur=?');
+        $requete-> execute(array($_SESSION['utilisateur']['id']));
+        return $requete->fetchColumn();
     }
-    $_SESSION['favoris']=array();
+    return count ($_SESSION['favoris']);
 }

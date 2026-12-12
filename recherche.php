@@ -1,7 +1,6 @@
 <?php 
     require 'init.php';
     require 'carte.php';
-
     //renvoie le vrai nom citron -> Citron
     function lireListe($pdo, $texte){
         $trouves = array();//aliment dans la bdd
