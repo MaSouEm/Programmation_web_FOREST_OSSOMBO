@@ -85,7 +85,7 @@
         </p>
         <p>
             <label>Mot de passe * :</label>
-            <input type="password" name= "mdp" ?> 
+            <input type="password" name= "mdp" > 
         </p>
         <p>
             <label>Nom :</label>
