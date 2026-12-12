@@ -60,7 +60,7 @@
         //connexion automatqiue : login et mdp conservé dans la session
         $_SESSION['utilisateur'] = array('id'=> $pdo->lastInsertId(), 'login' =>$login);
 
-        ajouterFavoris($pdo);//copie favoris
+        ajouteFavoris($pdo);//copie favoris
         messageF('Compte créé, vous êtes connecté(e).');
         header('Location: index.php');
         exit;
