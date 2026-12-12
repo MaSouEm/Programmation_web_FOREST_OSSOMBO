@@ -20,7 +20,7 @@ $categories = sousCategories($pdo, 'Aliment');
 
     } ?>
 </p>
-<h3>Parcourr par catégories</h3>
+<h3>Parcourir par catégories</h3>
 <ul class = "categories">
     <?php 
     foreach($categories as $categorie){
