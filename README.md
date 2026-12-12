@@ -3,6 +3,12 @@
 Site de recette de boissons en PHP et SQL
 
 ### Installation
+1. Copie le dossier sur un serveur PHP + MySQL/MariaDB
+2. Ouvir config.php etadapter DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.
+3. Lancer install.php dans le navigateur; cela crée la base, les tables et charge les 108 recettes.
+4. cliquer sur 'Aller sur le site '.
+
+** en local php -S localhost:8000 dans le dossier du projet
 
 
 ### Description du projet
@@ -27,4 +33,4 @@ Le sites permet de parcourir 108 recettes de boissons à partr d'une hiérarchie
 
 ### Base de données 
 
-Lien du projet: https://ohmydrink.infinityfree.io/navigation.php
+Lien du projet: https://ohmydrink.infinityfree.io/
