@@ -43,26 +43,36 @@
             }
         }
 
+        //longueurs maximales des champs
+        if($erreur ==''){
+            if(strlen($login) > 30){
+                $erreur = 'le login ne doit pas dépasser 30 caractères.';
+            }elseif(strlen($cp) > 5){
+                 $erreur = 'le code postal ne doit pas dépasser 5 caractères.';
+            }elseif(strlen($tel) > 10){
+                 $erreur = 'le numéro de téléphone ne doit pas dépasser 10 caractères.';
+            }
+        }
 
         // pas d'erreur -> enregistré
         if($erreur ==''){
 
+              if($naissance == ''){
+                $naissance = null; //null = pas de date renseigné 
+            }
 
-        if($naissance == ''){
-            $naissance = null; //null = pas de date renseigné 
-        }
+            $requete = $pdo->prepare('INSERT INTO utilisateurs 
+                                    (login, mdp, nom, prenom,sexe, email, naissance, adresse, cp, ville, tel ) 
+                                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $requete->execute(array($login, $mdp, $nom, $prenom, $sexe, $email, $naissance, $adresse, $cp, $ville, $tel));
 
-        $requete = $pdo->prepare('INSERT INTO utilisateurs 
-                                (login, mdp, nom, prenom,sexe, email, naissance, adresse, cp, ville, tel ) 
-                                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-        $requete->execute(array($login, $mdp, $nom, $prenom, $sexe, $email, $naissance, $adresse, $cp, $ville, $tel));
+            //connexion automatqiue : login et mdp conservé dans la session
+            $_SESSION['utilisateur'] = array('id'=> $pdo->lastInsertId(), 'login' =>$login);
 
-        //connexion automatqiue : login et mdp conservé dans la session
-        $_SESSION['utilisateur'] = array('id'=> $pdo->lastInsertId(), 'login' =>$login);
-
-        messageF('Compte créé, vous êtes connecté(e).');
-        header('Location: index.php');
-        exit;
+            ajouteFavoris($pdo);//copie favoris
+            messageF('Compte créé, vous êtes connecté(e).');
+            header('Location: index.php');
+            exit;
         }
     }
 
@@ -84,7 +94,7 @@
         </p>
         <p>
             <label>Mot de passe * :</label>
-            <input type="password" name= "mdp" ?> 
+            <input type="password" name= "mdp" > 
         </p>
         <p>
             <label>Nom :</label>

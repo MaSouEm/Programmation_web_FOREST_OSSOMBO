@@ -114,7 +114,7 @@ function ajouteFavoris($pdo){
 //fonction qui ajoute au compte les favoris choisis avant la connexion
 function nbFavoris($pdo){
     if (estConnecte() && isset($_SESSION['utilisateur']['id'])){
-        $requete= $pdo-> prepare ('SELECT COUNT(*) favoris WHERE id_utilisateur=?');
+        $requete= $pdo-> prepare ('SELECT COUNT(*) FROM favoris WHERE id_utilisateur=?');
         $requete-> execute(array($_SESSION['utilisateur']['id']));
         return $requete->fetchColumn();
     }

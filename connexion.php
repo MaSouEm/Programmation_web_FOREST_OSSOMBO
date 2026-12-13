@@ -35,6 +35,7 @@ if(isset($_POST['login'])){
         //connexion
         $_SESSION['utilisateur']=array('id'=> $utilisateur['id'], 'login' => $utilisateur['login']);
 
+        ajouteFavoris($pdo);//copie favoris
         //message page suivante
         messageF('Bienvenue ' . $utilisateur['login'] . '!');
         header('Location: index.php');

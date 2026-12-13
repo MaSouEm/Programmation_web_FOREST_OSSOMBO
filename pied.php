@@ -5,7 +5,7 @@
 //ajout script
     if(isset($scripts)){
         foreach ($scripts  as $script) {
-            echo '<script scr="' .h($script) . '"></script>' . "\n"; 
+            echo '<script src="' .h($script) . '"></script>' . "\n"; 
         }
     }
 ?>
